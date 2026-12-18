@@ -1,0 +1,33 @@
+name: zelefin-push
+display_name:
+  en: Zelefin push alerts
+kind: plugin
+version: 0.2.0
+description: "Lets each Zelefin app prove to the Zelefin push relay which Evey user it belongs to, so one webhook can send alerts to every user's phone, and looks up the title of a movie or episode when the relay is about to alert about it. It sends nothing else and writes nothing."
+author: Zelefin
+language: nodejs
+entrypoint: node main.js
+min_evey_version: "0.1.22"
+# api.user: the request names the viewer (user.id, user.profile_id), which is
+# what a ticket vouches for.
+# api.library + network: when the relay is about to send an alert about an item,
+# it asks (the plugin polls it) for that item's title; the plugin reads that one
+# item and answers. Nothing else leaves the server, and no capability is needed.
+permissions:
+  - api.user
+  - api.library
+  - network
+external_fetch:
+  - push.zelefin.app
+sdui:
+  - slot: settings.user.appearance
+  - slot: admin.plugin.config
+config_schema:
+  channel_id:
+    type: string
+    label: Relay channel
+    description: Set by the Zelefin app when an administrator turns on server alerts. Leave as it is.
+  ticket_key:
+    type: password
+    label: Relay ticket key
+    description: Set by the Zelefin app when an administrator turns on server alerts. Never shown again.
