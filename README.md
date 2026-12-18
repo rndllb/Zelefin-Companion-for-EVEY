@@ -59,8 +59,8 @@ Do these in order. It takes about five minutes.
 ### Step 1 · Install the plugin in Evey
 
 1. Sign in to the Evey web interface as an administrator.
-2. Open **Admin → Plugins**.
-3. Click **Install Plugin**, choose the **From URL** tab.
+2. In the left sidebar open **Integrations → Plugins** (the page that lists *Installed plugins*).
+3. Click **Install Plugin** (bottom right of the *Installed plugins* heading), choose the **From URL** tab.
 4. In **Source URL** paste:
 
    ```
@@ -82,8 +82,10 @@ Do these in order. It takes about five minutes.
 > **"plugin blocked: plugin signature verification failed … is not a trusted publisher"**
 > Evey only installs plugins from publishers you trust. Add the publisher key once:
 >
-> 1. **Admin → Plugins → Trusted publishers** → add a publisher.
-> 2. Name: `Zelefin`. Paste this public key:
+> 1. In the sidebar open **Integrations → Plugins**, scroll down to the **Trusted publishers** section (below *Resource limits*,
+>    above *Installed plugins*) and click **Add a publisher**.
+> 2. In the **Add a trusted publisher** dialog type the name `Zelefin`, paste this into **Public key (PEM)**
+>    (including the `BEGIN`/`END` lines), then click **Add a publisher**:
 >
 >    ```
 >    -----BEGIN PUBLIC KEY-----
@@ -91,8 +93,8 @@ Do these in order. It takes about five minutes.
 >    SajOpZw5I/B6x+MQPZihO94+DS7g0i9D8hUMy8d3u+PaXqLwJy8eUyfGLA==
 >    -----END PUBLIC KEY-----
 >    ```
-> 3. Check the fingerprint shown is `sha256:e27b782dbe2f30a772decd6062440ac6cafc2d8866ccf3e257cf7f62b48b7f94`
->    (it is also in the [release notes](https://github.com/rndllb/zelefin-companion-for-evey/releases)).
+> 3. The new entry shows a fingerprint (click it to expand). It must start with `sha256:e27b782d…` and is exactly `sha256:e27b782dbe2f30a772decd6062440ac6cafc2d8866ccf3e257cf7f62b48b7f94`
+>    (also in the [release notes](https://github.com/rndllb/zelefin-companion-for-evey/releases)).
 > 4. Install again.
 >
 > Once the key is trusted, new versions from this repository that ask for nothing new install by themselves.
@@ -262,7 +264,7 @@ Never post the webhook **Secret**.
   channel, and add the new webhook URL and secret.
 - **A user leaves push:** they switch it off in the app; their phone is removed from the relay immediately.
 - **Remove everything:** delete the webhook in Admin → Webhooks, uninstall the plugin in Admin → Plugins, and (optionally)
-  remove the publisher key under Trusted publishers.
+  remove the *Zelefin* entry under **Trusted publishers** (expand it, then **Remove**).
 
 ---
 
