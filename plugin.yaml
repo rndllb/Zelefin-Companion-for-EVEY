@@ -1,8 +1,8 @@
 name: zelefin-push
 display_name:
-  en: Zelefin push alerts
+  en: Zelefin Companion for EVEY
 kind: plugin
-version: 0.2.0
+version: 0.2.1
 description: "Lets each Zelefin app prove to the Zelefin push relay which Evey user it belongs to, so one webhook can send alerts to every user's phone, and looks up the title of a movie or episode when the relay is about to alert about it. It sends nothing else and writes nothing."
 author: Zelefin
 language: nodejs
